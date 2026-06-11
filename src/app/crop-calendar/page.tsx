@@ -179,7 +179,7 @@ export default function CropCalendarPage() {
       <div style={{ padding: "16px" }}>
         {!result ? (
           <div className="fade-in-up">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start mb-4">
+            <div className="grid gap-4 items-start mb-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
               <div className="card" style={{ padding: 16 }}>
                 <SectionTitle icon="🌱" title="Select Crop" gradient="gradient-crop" />
                 <div style={{ marginBottom: 16 }}>
@@ -214,7 +214,7 @@ export default function CropCalendarPage() {
             {/* General Awareness Section */}
             <div style={{ marginTop: 30 }}>
               <p className="section-label" style={{ marginBottom: 10 }}>GENERAL SEASONS IN INDIA</p>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 8 }}>
+              <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" }}>
                 {SEASONS.map(s => (
                   <div key={s.id} style={{ padding: "12px 16px", background: "rgba(255,255,255,0.03)", borderRadius: 12, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <span style={{ fontSize: 14, fontWeight: 600, color: "#f0fdf4" }}>{s.name}</span>

@@ -30,7 +30,9 @@ export default function WastePage() {
       setResult(res);
       saveReportToHistory("waste", `${res.category} — ${res.subCategory}`, res, preview);
       toast.success("Waste categorized! ♻️");
-    } catch { toast.error("Failed. Please try again."); }
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to analyze. Please try again with a clearer image.");
+    }
     finally { setLoading(false); }
   };
 

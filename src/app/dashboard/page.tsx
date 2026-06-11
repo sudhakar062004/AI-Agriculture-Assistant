@@ -202,7 +202,7 @@ export default function DashboardPage() {
         }
       />
 
-      <div style={{ padding: "16px 16px 0" }}>
+      <div style={{ padding: "16px" }}>
         {/* Scrolling tip banner */}
         <div className="alert-success" style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16, overflow: "hidden" }}>
           <span style={{ flexShrink: 0 }}>🌿</span>
@@ -210,7 +210,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Quick Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 10, marginBottom: 16 }}>
           <StatCard icon="🔬" label="Total Analyses" value={stats.totalAnalyses} trend={stats.analysesTrend} />
           <StatCard icon="📋" label="Reports" value={stats.reportsCount} color="#f59e0b" trend={stats.reportsTrend} />
           <StatCard icon="🌡️" label="AQI Today" value={stats.aqi} color="#38bdf8" trend={stats.aqiCategory} />
@@ -219,7 +219,7 @@ export default function DashboardPage() {
 
         {/* Quick Actions */}
         <p className="section-label" style={{ marginBottom: 10 }}>Quick Actions</p>
-        <div className="grid grid-cols-4 gap-2 mb-5">
+        <div className="grid grid-cols-4 gap-2 mb-5 md:flex md:justify-center md:gap-16">
           {QUICK_ACTIONS.map((qa) => (
             <Link key={qa.href} href={qa.href} style={{ textDecoration: "none" }}>
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
@@ -234,7 +234,7 @@ export default function DashboardPage() {
 
         {/* Modules Grid */}
         <p className="section-label" style={{ marginBottom: 10 }}>All AI Modules</p>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-4 stagger">
+        <div className="grid gap-4 mb-5 stagger" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))" }}>
           {MODULES.map((mod) => (
             <Link key={mod.href} href={mod.href} style={{ textDecoration: "none" }}>
               <div className="card" style={{ padding: 16, cursor: "pointer", transition: "all 0.3s ease" }}

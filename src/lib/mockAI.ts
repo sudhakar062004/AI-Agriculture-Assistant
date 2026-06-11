@@ -509,30 +509,28 @@ export async function generateIrrigationPlan(input: IrrigationInput): Promise<Ir
 }
 
 export async function analyzeWaste(imageFile: File): Promise<WasteSegregationResult> {
-  try {
-    const base64 = await fileToBase64(imageFile);
-    const res = await fetch("/api/analyze-image", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ image: base64, task: "waste-segregation" }),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data.result) {
-        return {
-          ...data.result,
-          analyzedAt: new Date().toISOString(),
-        };
-      }
-    }
-  } catch (err) {
-    console.error("Real waste analysis failed, falling back to mock:", err);
+  const base64 = await fileToBase64(imageFile);
+  const res = await fetch("/api/analyze-image", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ image: base64, task: "waste-segregation" }),
+  });
+
+  // Read response body exactly once
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.error || "Waste analysis failed. Please try again.");
   }
 
-  await simulateAIProcessing(1500, 3000);
-  const categories: WasteCategory[] = ["Organic", "Plastic", "Metal", "Paper", "Electronic", "Hazardous"];
-  const randomCategory = categories[Math.floor(Math.random() * categories.length)];
-  return WASTE_RESULTS[randomCategory];
+  if (data.result && data.result.category) {
+    return {
+      ...data.result,
+      analyzedAt: new Date().toISOString(),
+    };
+  }
+
+  throw new Error("Could not classify the waste. Please use a clearer image and try again.");
 }
 
 export async function getMockWeatherData(location: string): Promise<WeatherData> {

@@ -136,14 +136,14 @@ interface StatCardProps {
 
 export function StatCard({ icon, label, value, color = "#10b981", trend }: StatCardProps) {
   return (
-    <div className="card p-4">
-      <div className="flex items-start justify-between">
-        <div>
-          <p style={{ fontSize: "12px", color: "#6b7280", marginBottom: 4 }}>{label}</p>
-          <p style={{ fontFamily: "Outfit, sans-serif", fontWeight: 800, fontSize: "1.5rem", color }}>{value}</p>
-          {trend && <p style={{ fontSize: "11px", color: "#34d399", marginTop: 2 }}>{trend}</p>}
+    <div className="card" style={{ padding: "14px 16px", minWidth: 0, overflow: "hidden" }}>
+      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 }}>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <p style={{ fontSize: "11px", color: "#6b7280", marginBottom: 4, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{label}</p>
+          <p style={{ fontFamily: "Outfit, sans-serif", fontWeight: 800, fontSize: "1.4rem", color, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{value}</p>
+          {trend && <p style={{ fontSize: "11px", color: "#34d399", marginTop: 3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{trend}</p>}
         </div>
-        <span style={{ fontSize: "24px" }}>{icon}</span>
+        <span style={{ fontSize: "22px", flexShrink: 0 }}>{icon}</span>
       </div>
     </div>
   );

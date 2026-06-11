@@ -11,7 +11,7 @@ export async function POST(req: Request) {
 
     let prompt = "";
     if (task === "crop-disease") {
-      prompt = `You are a plant pathologist AI. Analyze the uploaded plant leaf image. Identify any disease. Return your response as a valid JSON object matching this schema:
+      prompt = `You are an expert plant pathologist AI specializing in agriculture and crops grown in India. Analyze the uploaded plant leaf image. Identify the crop and any disease present. Be highly accurate. If the image is not a plant leaf, state that in the diseaseName field. Return your response as a valid JSON object matching this schema:
 {
   "diseaseName": "Disease Name (Common Name and Scientific Name in brackets)",
   "confidenceScore": 85,
@@ -55,23 +55,35 @@ export async function POST(req: Request) {
   }
 }`;
     } else {
-      prompt = `You are a recycling and waste management AI. Analyze the uploaded waste image. Classify it into one of these 6 categories: Organic, Plastic, Metal, Paper, Electronic, Hazardous. Return your response as a valid JSON object matching this schema:
+      prompt = `You are an expert waste classification AI trained on recycling and waste management guidelines. Carefully analyze the uploaded image and classify the waste material.
+
+IMPORTANT CLASSIFICATION RULES:
+- "Organic": Food waste, vegetable/fruit peels, banana peel, orange peel, leftover food, rotten food, plant leaves, garden waste, tea/coffee waste, egg shells, food scraps. If the image shows ANY food item, fruit, vegetable peel, or biological/garden waste — classify as Organic.
+- "Plastic": Plastic bottles, plastic bags, plastic containers, PET bottles, polythene, food packaging, plastic wrappers.
+- "Metal": Tin cans, aluminium foil, iron, steel, copper wire, metal containers, bottle caps.
+- "Paper": Newspapers, cardboard, paper bags, books, magazines, paper packaging.
+- "Electronic": Circuit boards, mobile phones, laptops, chargers, batteries, cables, electrical equipment.
+- "Hazardous": Paint, chemicals, pesticides, medicines, syringes, motor oil, bleach.
+
+Be very precise. Look carefully at the image colours, textures, and materials. Do NOT guess Electronic unless you clearly see electronic components.
+
+Return ONLY a valid JSON object with this exact schema:
 {
   "category": "Organic" | "Plastic" | "Metal" | "Paper" | "Electronic" | "Hazardous",
-  "subCategory": "E.g., PET bottle, banana peel, copper wire",
-  "confidenceScore": 85,
-  "disposalGuidance": ["Disposal step 1", "Disposal step 2"],
-  "recyclingRecommendations": ["Recycling recommendation 1", "Recycling recommendation 2"],
-  "environmentalImpact": "Explanation of the environmental impact of recycling or improper disposal of this material",
-  "localFacilities": ["Generic facilities like municipal recycling, scrap dealer, compost bin"],
+  "subCategory": "Specific description e.g. Vegetable peels, Banana peel, PET bottle, Tin can",
+  "confidenceScore": 90,
+  "disposalGuidance": ["Step 1", "Step 2", "Step 3", "Step 4"],
+  "recyclingRecommendations": ["Recommendation 1", "Recommendation 2", "Recommendation 3"],
+  "environmentalImpact": "Detailed environmental impact explanation",
+  "localFacilities": ["Facility 1", "Facility 2", "Facility 3"],
   "recommendation": {
-    "recommendation": "Main advice",
-    "reasoning": "Reasoning",
-    "confidenceScore": 85,
-    "limitations": "Limitations description",
+    "recommendation": "Main actionable advice",
+    "reasoning": "Why this classification and recommendation",
+    "confidenceScore": 90,
+    "limitations": "Any limitations of visual classification",
     "riskLevel": "Low" | "Medium" | "High",
-    "expertWarning": true | false,
-    "expertWarningMessage": "Optional warning if category is Hazardous/Electronic"
+    "expertWarning": false,
+    "expertWarningMessage": "Only if Hazardous or Electronic"
   }
 }`;
     }
@@ -83,7 +95,7 @@ export async function POST(req: Request) {
         "Authorization": `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        model: "llama-3.2-11b-vision-preview",
+        model: "meta-llama/llama-4-scout-17b-16e-instruct",
         messages: [
           {
             role: "user",
@@ -94,7 +106,8 @@ export async function POST(req: Request) {
           }
         ],
         response_format: { type: "json_object" },
-        temperature: 0.1
+        temperature: 0.0,
+        max_tokens: 1024
       })
     });
 

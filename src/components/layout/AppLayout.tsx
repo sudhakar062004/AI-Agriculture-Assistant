@@ -26,7 +26,7 @@ export function BottomNav() {
       borderTop: "1px solid rgba(16, 185, 129, 0.15)",
       padding: "8px 0 env(safe-area-inset-bottom, 8px)",
     }}>
-      <div style={{ display: "flex", justifyContent: "space-around", alignItems: "center", maxWidth: 480, margin: "0 auto" }}>
+      <div style={{ display: "flex", justifyContent: "space-around", alignItems: "center", width: "100%", maxWidth: "600px", margin: "0 auto", padding: "0 16px" }}>
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
           return (
@@ -153,7 +153,7 @@ interface AppLayoutProps {
 
 export function AppLayout({ children, showNav = true }: AppLayoutProps) {
   return (
-    <div className="w-full min-h-screen bg-[var(--bg-primary)] relative mx-auto md:max-w-6xl md:px-6">
+    <div className="w-full min-h-screen bg-[var(--bg-primary)] relative mx-auto">
       <main style={{ paddingBottom: showNav ? 80 : 0 }}>
         {children}
       </main>

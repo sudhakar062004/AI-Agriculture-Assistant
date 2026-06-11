@@ -178,10 +178,10 @@ export default function CropDoctorPage() {
         {/* Info banner */}
         {!imageFile && !loading && !result && (
           <div className="card" style={{ padding: 16, marginTop: 16 }}>
-            <p className="section-label" style={{ marginBottom: 10 }}>Supported Crops</p>
+            <p className="section-label" style={{ marginBottom: 10 }}>Supports 100+ Indian Crops</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {["Rice", "Wheat", "Tomato", "Potato", "Cotton", "Maize", "Soybean", "Groundnut", "Sugarcane", "Chili"].map((c) => (
-                <span key={c} className="badge badge-muted">{c}</span>
+              {["Rice", "Wheat", "Tomato", "Potato", "Cotton", "Maize", "Soybean", "Groundnut", "Sugarcane", "Chili", "Onion", "Mango", "Banana", "Citrus", "+ Any other crop"].map((c) => (
+                <span key={c} className={c.includes("+") ? "badge badge-success" : "badge badge-muted"} style={{ fontWeight: c.includes("+") ? 600 : 500 }}>{c}</span>
               ))}
             </div>
           </div>
