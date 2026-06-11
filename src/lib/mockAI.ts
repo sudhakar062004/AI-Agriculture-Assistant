@@ -636,45 +636,28 @@ export async function getChatResponse(message: string, language: "en" | "te" | "
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message, language }),
     });
-    if (res.ok) {
-      const data = await res.json();
-      if (data.reply) {
-        return data.reply;
-      }
+
+    const data = await res.json();
+
+    if (res.ok && data.reply) {
+      return data.reply;
     }
+
+    // If API returned an error, show a friendly message instead of a random mock
+    console.error("Chat API error:", data.error);
+    return language === "te"
+      ? "క్షమించండి, ప్రస్తుతం సర్వర్ పని చేయడం లేదు. దయచేసి కొంచెం సేపటి తర్వాత మళ్ళీ ప్రయత్నించండి."
+      : language === "hi"
+      ? "माफ़ करें, अभी सर्वर काम नहीं कर रहा। कृपया थोड़ी देर बाद फिर कोशिश करें।"
+      : "Sorry, I'm unable to respond right now. Please check your API configuration or try again in a moment.";
+
   } catch (err) {
-    console.error("Real chat API failed, falling back to mock:", err);
+    console.error("Chat request failed:", err);
+    return language === "te"
+      ? "నెట్‌వర్క్ లోపం. దయచేసి మీ ఇంటర్నెట్ కనెక్షన్ తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి."
+      : language === "hi"
+      ? "नेटवर्क समस्या। कृपया अपना इंटरनेट कनेक्शन जांचें और फिर से प्रयास करें।"
+      : "Network error. Please check your internet connection and try again.";
   }
-
-  await simulateAIProcessing(800, 2000);
-  const responses = CHAT_RESPONSES[language];
-  
-  const m = message.toLowerCase();
-  if (m.includes("disease") || m.includes("leaf") || m.includes("spot") || m.includes("blight")) {
-    return language === "en"
-      ? "Based on your description, I recommend inspecting the affected leaves for fungal spores. Apply Mancozeb 75 WP at 2.5g/L if you see circular brown spots with yellow halos. Ensure good field drainage and avoid overhead irrigation."
-      : responses[Math.floor(Math.random() * responses.length)];
-  }
-  if (m.includes("soil") || m.includes("ph") || m.includes("fertilizer") || m.includes("nutrient")) {
-    return language === "en"
-      ? "For optimal crop growth, maintain soil pH between 6.0–7.5. If your soil is acidic, apply agricultural lime at 2–3 tonnes/ha. Add compost or farmyard manure to improve organic matter content above 3%."
-      : responses[Math.floor(Math.random() * responses.length)];
-  }
-  if (m.includes("water") || m.includes("irrigat") || m.includes("rain") || m.includes("drought")) {
-    return language === "en"
-      ? "For efficient water management, switch to drip irrigation which reduces water use by 30–40%. Irrigate in the early morning to minimize evaporation. Monitor soil moisture — most crops need 25–30mm of water per week."
-      : responses[Math.floor(Math.random() * responses.length)];
-  }
-  if (m.includes("pest") || m.includes("insect") || m.includes("aphid") || m.includes("worm")) {
-    return language === "en"
-      ? "For pest management, I recommend the Integrated Pest Management (IPM) approach: Start with biological controls like encouraging natural predators. Use neem oil spray (2%) as first-line treatment. Reserve chemical pesticides for when pest populations exceed economic threshold."
-      : responses[Math.floor(Math.random() * responses.length)];
-  }
-  if (m.includes("weather") || m.includes("temperature") || m.includes("monsoon") || m.includes("season")) {
-    return language === "en"
-      ? "Current weather patterns suggest increased moisture. Ensure proper field drainage to prevent waterlogging. During high humidity periods, fungal disease risk increases — prophylactic fungicide application every 14 days is recommended for susceptible crops."
-      : responses[Math.floor(Math.random() * responses.length)];
-  }
-
-  return responses[Math.floor(Math.random() * responses.length)];
 }
+
