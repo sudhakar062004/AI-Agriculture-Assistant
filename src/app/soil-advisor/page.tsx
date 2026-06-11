@@ -171,89 +171,91 @@ export default function SoilAdvisorPage() {
       <PageHeader title="Soil Health Advisor" subtitle="Enter soil data for AI analysis" icon="🪱" gradient="gradient-soil" />
       <div style={{ padding: "16px" }}>
         {!result && !loading && (
-          <form onSubmit={handleAnalyze} className="fade-in-up" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <div className="card" style={{ padding: 16 }}>
-              <p className="section-label" style={{ marginBottom: 12 }}>SOIL PROPERTIES</p>
+          <form onSubmit={handleAnalyze} className="fade-in-up flex flex-col gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+              <div className="card" style={{ padding: 16 }}>
+                <p className="section-label" style={{ marginBottom: 12 }}>SOIL PROPERTIES</p>
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                <div>
-                  <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 4 }}>pH Level</label>
-                  <input type="number" step="0.1" min="3" max="10" className="input-field"
-                    value={input.ph} onChange={(e) => set("ph", parseFloat(e.target.value))} />
-                  <p style={{ fontSize: 10, color: "#4b5563", marginTop: 3 }}>Ideal: 6.0–7.5</p>
-                </div>
-                <div>
-                  <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 4 }}>Soil Texture</label>
-                  <select className="input-field" value={input.texture} onChange={(e) => set("texture", e.target.value as SoilInput["texture"])}>
-                    {["Sandy", "Loamy", "Clay", "Silty", "Peaty", "Chalky"].map((t) => <option key={t}>{t}</option>)}
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <div className="card" style={{ padding: 16 }}>
-              <p className="section-label" style={{ marginBottom: 12 }}>NUTRIENT LEVELS (kg/ha)</p>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                {[
-                  { key: "nitrogen", label: "Nitrogen (N)", ideal: "120–200" },
-                  { key: "phosphorus", label: "Phosphorus (P)", ideal: "20–40" },
-                  { key: "potassium", label: "Potassium (K)", ideal: "150–250" },
-                ].map(({ key, label, ideal }) => (
-                  <div key={key}>
-                    <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                      <label style={{ fontSize: 12, color: "#9ca3af" }}>{label}</label>
-                      <span style={{ fontSize: 10, color: "#4b5563" }}>Ideal: {ideal}</span>
-                    </div>
-                    <input type="number" className="input-field"
-                      value={input[key as keyof SoilInput] as number}
-                      onChange={(e) => set(key as keyof SoilInput, parseFloat(e.target.value))} />
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                  <div>
+                    <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 4 }}>pH Level</label>
+                    <input type="number" step="0.1" min="3" max="10" className="input-field"
+                      value={input.ph} onChange={(e) => set("ph", parseFloat(e.target.value))} />
+                    <p style={{ fontSize: 10, color: "#4b5563", marginTop: 3 }}>Ideal: 6.0–7.5</p>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="card" style={{ padding: 16 }}>
-              <p className="section-label" style={{ marginBottom: 12 }}>ADDITIONAL DETAILS</p>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                <div>
-                  <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 4 }}>Organic Matter (%)</label>
-                  <input type="number" step="0.1" min="0" max="20" className="input-field"
-                    value={input.organicMatter} onChange={(e) => set("organicMatter", parseFloat(e.target.value))} />
-                  <p style={{ fontSize: 10, color: "#4b5563", marginTop: 3 }}>Ideal: &gt;3%</p>
-                </div>
-                <div>
-                  <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 4 }}>Moisture (%)</label>
-                  <input type="number" min="0" max="100" className="input-field"
-                    value={input.moisture} onChange={(e) => set("moisture", parseInt(e.target.value))} />
-                  <p style={{ fontSize: 10, color: "#4b5563", marginTop: 3 }}>Ideal: 40–60%</p>
-                </div>
-              </div>
-              
-              <div style={{ marginTop: 12 }}>
-                <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 4 }}>Location (Optional)</label>
-                <div style={{ display: "flex", gap: 8, marginBottom: 4 }}>
-                  <input type="text" className="input-field" placeholder="e.g. Guntur, Andhra Pradesh"
-                    value={input.location} onChange={(e) => set("location", e.target.value)} style={{ flex: 1 }} />
-                  <button type="button" className="btn-secondary" style={{ padding: "0 14px", flexShrink: 0, fontSize: 13, background: "rgba(14,165,233,0.1)", border: "1px solid rgba(14,165,233,0.2)", color: "#38bdf8" }}
-                    onClick={() => setShowMap(!showMap)}>
-                    🗺️ Map
-                  </button>
-                </div>
-                {showMap && (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 8 }} className="fade-in-up">
-                    <div style={{ position: "relative", height: 260, borderRadius: 12, overflow: "hidden", border: "1px solid rgba(14, 165, 233, 0.2)" }}>
-                      <div id="leaflet-map" style={{ height: "100%", width: "100%" }}></div>
-                      {pin && (
-                        <div style={{ position: "absolute", bottom: 8, left: 8, zIndex: 1000, background: "rgba(15, 23, 42, 0.85)", padding: "4px 8px", borderRadius: 6, fontSize: 11, border: "1px solid rgba(255, 255, 255, 0.1)", color: "#f3f4f6" }}>
-                          📍 {pin.lat.toFixed(4)}°, {pin.lon.toFixed(4)}°
-                        </div>
-                      )}
-                    </div>
-                    <p style={{ fontSize: 11, color: "#9ca3af", margin: 0 }}>
-                      💡 Click or drag the green pin to select your farm location. This automatically sets the location name.
-                    </p>
+                  <div>
+                    <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 4 }}>Soil Texture</label>
+                    <select className="input-field" value={input.texture} onChange={(e) => set("texture", e.target.value as SoilInput["texture"])}>
+                      {["Sandy", "Loamy", "Clay", "Silty", "Peaty", "Chalky"].map((t) => <option key={t}>{t}</option>)}
+                    </select>
                   </div>
-                )}
+                </div>
+              </div>
+
+              <div className="card" style={{ padding: 16 }}>
+                <p className="section-label" style={{ marginBottom: 12 }}>NUTRIENT LEVELS (kg/ha)</p>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  {[
+                    { key: "nitrogen", label: "Nitrogen (N)", ideal: "120–200" },
+                    { key: "phosphorus", label: "Phosphorus (P)", ideal: "20–40" },
+                    { key: "potassium", label: "Potassium (K)", ideal: "150–250" },
+                  ].map(({ key, label, ideal }) => (
+                    <div key={key}>
+                      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
+                        <label style={{ fontSize: 12, color: "#9ca3af" }}>{label}</label>
+                        <span style={{ fontSize: 10, color: "#4b5563" }}>Ideal: {ideal}</span>
+                      </div>
+                      <input type="number" className="input-field"
+                        value={input[key as keyof SoilInput] as number}
+                        onChange={(e) => set(key as keyof SoilInput, parseFloat(e.target.value))} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="card" style={{ padding: 16 }}>
+                <p className="section-label" style={{ marginBottom: 12 }}>ADDITIONAL DETAILS</p>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                  <div>
+                    <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 4 }}>Organic Matter (%)</label>
+                    <input type="number" step="0.1" min="0" max="20" className="input-field"
+                      value={input.organicMatter} onChange={(e) => set("organicMatter", parseFloat(e.target.value))} />
+                    <p style={{ fontSize: 10, color: "#4b5563", marginTop: 3 }}>Ideal: &gt;3%</p>
+                  </div>
+                  <div>
+                    <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 4 }}>Moisture (%)</label>
+                    <input type="number" min="0" max="100" className="input-field"
+                      value={input.moisture} onChange={(e) => set("moisture", parseInt(e.target.value))} />
+                    <p style={{ fontSize: 10, color: "#4b5563", marginTop: 3 }}>Ideal: 40–60%</p>
+                  </div>
+                </div>
+                
+                <div style={{ marginTop: 12 }}>
+                  <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 4 }}>Location (Optional)</label>
+                  <div style={{ display: "flex", gap: 8, marginBottom: 4 }}>
+                    <input type="text" className="input-field" placeholder="e.g. Guntur, Andhra Pradesh"
+                      value={input.location} onChange={(e) => set("location", e.target.value)} style={{ flex: 1 }} />
+                    <button type="button" className="btn-secondary" style={{ padding: "0 14px", flexShrink: 0, fontSize: 13, background: "rgba(14,165,233,0.1)", border: "1px solid rgba(14,165,233,0.2)", color: "#38bdf8" }}
+                      onClick={() => setShowMap(!showMap)}>
+                      🗺️ Map
+                    </button>
+                  </div>
+                  {showMap && (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 8 }} className="fade-in-up">
+                      <div style={{ position: "relative", height: 260, borderRadius: 12, overflow: "hidden", border: "1px solid rgba(14, 165, 233, 0.2)" }}>
+                        <div id="leaflet-map" style={{ height: "100%", width: "100%" }}></div>
+                        {pin && (
+                          <div style={{ position: "absolute", bottom: 8, left: 8, zIndex: 1000, background: "rgba(15, 23, 42, 0.85)", padding: "4px 8px", borderRadius: 6, fontSize: 11, border: "1px solid rgba(255, 255, 255, 0.1)", color: "#f3f4f6" }}>
+                            📍 {pin.lat.toFixed(4)}°, {pin.lon.toFixed(4)}°
+                          </div>
+                        )}
+                      </div>
+                      <p style={{ fontSize: 11, color: "#9ca3af", margin: 0 }}>
+                        💡 Click or drag the green pin to select your farm location. This automatically sets the location name.
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -266,90 +268,98 @@ export default function SoilAdvisorPage() {
         {loading && <div className="card" style={{ padding: 24 }}><LoadingState message="Analyzing soil composition..." /></div>}
 
         {result && !loading && (
-          <div className="fade-in-up" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            {/* Health Score Card */}
-            <div className="card" style={{ padding: 20, textAlign: "center" }}>
-              <p className="section-label" style={{ marginBottom: 12 }}>SOIL HEALTH SCORE</p>
-              <div style={{
-                width: 120, height: 120, borderRadius: "50%", margin: "0 auto 16px",
-                background: `conic-gradient(${healthCat!.color} ${result.healthScore * 3.6}deg, rgba(255,255,255,0.05) 0deg)`,
-                display: "flex", alignItems: "center", justifyContent: "center",
-                boxShadow: `0 0 30px ${healthCat!.color}40`
-              }}>
-                <div style={{ width: 100, height: 100, borderRadius: "50%", background: "var(--bg-card)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-                  <span style={{ fontFamily: "Outfit, sans-serif", fontWeight: 900, fontSize: 28, color: healthCat!.color }}>{result.healthScore}</span>
-                  <span style={{ fontSize: 11, color: "#6b7280" }}>/ 100</span>
-                </div>
-              </div>
-              <span className="badge" style={{ background: healthCat!.color + "22", color: healthCat!.color, border: `1px solid ${healthCat!.color}44`, fontSize: 14, padding: "6px 16px" }}>
-                {healthCat!.label}
-              </span>
-              <div style={{ display: "flex", justifyContent: "center", gap: 16, marginTop: 16 }}>
-                <div>
-                  <p style={{ fontSize: 11, color: "#6b7280" }}>pH Status</p>
-                  <p style={{ fontSize: 14, fontWeight: 700, color: result.phStatus === "Neutral" ? "#34d399" : "#fbbf24" }}>{result.phStatus}</p>
-                </div>
-                <div style={{ borderLeft: "1px solid rgba(16,185,129,0.15)", paddingLeft: 16 }}>
-                  <p style={{ fontSize: 11, color: "#6b7280" }}>Texture</p>
-                  <p style={{ fontSize: 14, fontWeight: 700, color: "#f0fdf4" }}>{input.texture}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Nutrient Levels */}
-            <div className="card" style={{ padding: 20 }}>
-              <SectionTitle icon="⚗️" title="Nutrient Status" gradient="gradient-soil" />
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                {[
-                  { label: "Nitrogen (N)", value: result.nutrientLevels.N, score: result.nutrientLevels.N === "High" ? 85 : result.nutrientLevels.N === "Medium" ? 55 : 25 },
-                  { label: "Phosphorus (P)", value: result.nutrientLevels.P, score: result.nutrientLevels.P === "High" ? 85 : result.nutrientLevels.P === "Medium" ? 55 : 25 },
-                  { label: "Potassium (K)", value: result.nutrientLevels.K, score: result.nutrientLevels.K === "High" ? 85 : result.nutrientLevels.K === "Medium" ? 55 : 25 },
-                ].map((n) => (
-                  <div key={n.label}>
-                    <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                      <span style={{ fontSize: 13, color: "#f0fdf4" }}>{n.label}</span>
-                      <span style={{ fontSize: 13, fontWeight: 700, color: n.value === "High" ? "#34d399" : n.value === "Medium" ? "#fbbf24" : "#fb7185" }}>{n.value}</span>
-                    </div>
-                    <div className="progress-bar">
-                      <div className="progress-fill" style={{ width: `${n.score}%`, background: n.value === "High" ? "#10b981" : n.value === "Medium" ? "#f59e0b" : "#f43f5e" }} />
+          <div className="fade-in-up flex flex-col gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+              {/* Left Column */}
+              <div className="flex flex-col gap-4">
+                {/* Health Score Card */}
+                <div className="card" style={{ padding: 20, textAlign: "center" }}>
+                  <p className="section-label" style={{ marginBottom: 12 }}>SOIL HEALTH SCORE</p>
+                  <div style={{
+                    width: 120, height: 120, borderRadius: "50%", margin: "0 auto 16px",
+                    background: `conic-gradient(${healthCat!.color} ${result.healthScore * 3.6}deg, rgba(255,255,255,0.05) 0deg)`,
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    boxShadow: `0 0 30px ${healthCat!.color}40`
+                  }}>
+                    <div style={{ width: 100, height: 100, borderRadius: "50%", background: "var(--bg-card)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+                      <span style={{ fontFamily: "Outfit, sans-serif", fontWeight: 900, fontSize: 28, color: healthCat!.color }}>{result.healthScore}</span>
+                      <span style={{ fontSize: 11, color: "#6b7280" }}>/ 100</span>
                     </div>
                   </div>
-                ))}
-              </div>
-              {result.deficiencies.length > 0 && (
-                <div className="alert-warning" style={{ marginTop: 14 }}>
-                  <p style={{ fontSize: 12, fontWeight: 700, marginBottom: 6 }}>⚠️ Deficiencies Detected</p>
-                  <TagList items={result.deficiencies} color="#fbbf24" icon="!" />
+                  <span className="badge" style={{ background: healthCat!.color + "22", color: healthCat!.color, border: `1px solid ${healthCat!.color}44`, fontSize: 14, padding: "6px 16px" }}>
+                    {healthCat!.label}
+                  </span>
+                  <div style={{ display: "flex", justifyContent: "center", gap: 16, marginTop: 16 }}>
+                    <div>
+                      <p style={{ fontSize: 11, color: "#6b7280" }}>pH Status</p>
+                      <p style={{ fontSize: 14, fontWeight: 700, color: result.phStatus === "Neutral" ? "#34d399" : "#fbbf24" }}>{result.phStatus}</p>
+                    </div>
+                    <div style={{ borderLeft: "1px solid rgba(16,185,129,0.15)", paddingLeft: 16 }}>
+                      <p style={{ fontSize: 11, color: "#6b7280" }}>Texture</p>
+                      <p style={{ fontSize: 14, fontWeight: 700, color: "#f0fdf4" }}>{input.texture}</p>
+                    </div>
+                  </div>
                 </div>
-              )}
-            </div>
 
-            {/* Suitable Crops */}
-            <div className="card" style={{ padding: 20 }}>
-              <SectionTitle icon="🌾" title="Suitable Crops" gradient="gradient-crop" />
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                {result.suitableCrops.map((c) => <span key={c} className="badge badge-success">{c}</span>)}
+                {/* Suitable Crops */}
+                <div className="card" style={{ padding: 20 }}>
+                  <SectionTitle icon="🌾" title="Suitable Crops" gradient="gradient-crop" />
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                    {result.suitableCrops.map((c: string) => <span key={c} className="badge badge-success">{c}</span>)}
+                  </div>
+                </div>
+
+                <AIRecommendationBox recommendation={result.recommendation} />
+              </div>
+
+              {/* Right Column */}
+              <div className="flex flex-col gap-4">
+                {/* Nutrient Levels */}
+                <div className="card" style={{ padding: 20 }}>
+                  <SectionTitle icon="⚗️" title="Nutrient Status" gradient="gradient-soil" />
+                  <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                    {[
+                      { label: "Nitrogen (N)", value: result.nutrientLevels.N, score: result.nutrientLevels.N === "High" ? 85 : result.nutrientLevels.N === "Medium" ? 55 : 25 },
+                      { label: "Phosphorus (P)", value: result.nutrientLevels.P, score: result.nutrientLevels.P === "High" ? 85 : result.nutrientLevels.P === "Medium" ? 55 : 25 },
+                      { label: "Potassium (K)", value: result.nutrientLevels.K, score: result.nutrientLevels.K === "High" ? 85 : result.nutrientLevels.K === "Medium" ? 55 : 25 },
+                    ].map((n) => (
+                      <div key={n.label}>
+                        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
+                          <span style={{ fontSize: 13, color: "#f0fdf4" }}>{n.label}</span>
+                          <span style={{ fontSize: 13, fontWeight: 700, color: n.value === "High" ? "#34d399" : n.value === "Medium" ? "#fbbf24" : "#fb7185" }}>{n.value}</span>
+                        </div>
+                        <div className="progress-bar">
+                          <div className="progress-fill" style={{ width: `${n.score}%`, background: n.value === "High" ? "#10b981" : n.value === "Medium" ? "#f59e0b" : "#f43f5e" }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  {result.deficiencies.length > 0 && (
+                    <div className="alert-warning" style={{ marginTop: 14 }}>
+                      <p style={{ fontSize: 12, fontWeight: 700, marginBottom: 6 }}>⚠️ Deficiencies Detected</p>
+                      <TagList items={result.deficiencies} color="#fbbf24" icon="!" />
+                    </div>
+                  )}
+                </div>
+
+                {/* Fertilizer Recs */}
+                <div className="card" style={{ padding: 20 }}>
+                  <SectionTitle icon="🧪" title="Fertilizer Recommendations" />
+                  <TagList items={result.fertilizerRecommendations} color="#34d399" icon="✓" />
+                  <div className="divider" />
+                  <p className="section-label" style={{ marginBottom: 10, color: "#86efac" }}>ORGANIC ALTERNATIVES</p>
+                  <TagList items={result.organicAlternatives} color="#86efac" icon="🌿" />
+                </div>
+
+                {/* Improvement Strategies */}
+                <div className="card" style={{ padding: 20 }}>
+                  <SectionTitle icon="📈" title="Improvement Strategies" gradient="gradient-weather" />
+                  <TagList items={result.improvementStrategies} color="#8b5cf6" icon="→" />
+                </div>
               </div>
             </div>
 
-            {/* Fertilizer Recs */}
-            <div className="card" style={{ padding: 20 }}>
-              <SectionTitle icon="🧪" title="Fertilizer Recommendations" />
-              <TagList items={result.fertilizerRecommendations} color="#34d399" icon="✓" />
-              <div className="divider" />
-              <p className="section-label" style={{ marginBottom: 10, color: "#86efac" }}>ORGANIC ALTERNATIVES</p>
-              <TagList items={result.organicAlternatives} color="#86efac" icon="🌿" />
-            </div>
-
-            {/* Improvement Strategies */}
-            <div className="card" style={{ padding: 20 }}>
-              <SectionTitle icon="📈" title="Improvement Strategies" gradient="gradient-weather" />
-              <TagList items={result.improvementStrategies} color="#8b5cf6" icon="→" />
-            </div>
-
-            <AIRecommendationBox recommendation={result.recommendation} />
-
-            <div style={{ display: "flex", gap: 10 }}>
+            <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
               <button className="btn-secondary" onClick={() => setResult(null)} style={{ flex: 1 }}>← New Analysis</button>
               <button className="btn-primary" onClick={() => toast.success("Report saved!")} style={{ flex: 1 }}>💾 Save Report</button>
             </div>

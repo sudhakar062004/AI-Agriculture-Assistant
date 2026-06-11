@@ -298,76 +298,84 @@ export default function IrrigationPage() {
         {loading && <div className="card" style={{ padding: 24 }}><LoadingState message="Generating smart irrigation plan..." /></div>}
 
         {result && !loading && (
-          <div className="fade-in-up" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            {/* Alerts */}
-            {(result.droughtWarning || result.overwateringAlert) && (
-              <div className={result.droughtWarning ? "alert-danger" : "alert-warning"}>
-                {result.droughtWarning ? "🔥 Drought Warning: Increase irrigation frequency" : "💦 Overwatering Alert: Reduce irrigation"}
-              </div>
-            )}
-            {result.alerts.map((a, i) => (
-              <div key={i} className="alert-info" style={{ fontSize: 13 }}>{a}</div>
-            ))}
-
-            {/* Summary */}
-            <div className="card" style={{ padding: 20 }}>
-              <p className="section-label" style={{ marginBottom: 12, color: "#38bdf8" }}>WEEKLY PLAN SUMMARY</p>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                <div style={{ textAlign: "center", padding: 12, background: "rgba(14,165,233,0.08)", borderRadius: 12 }}>
-                  <p style={{ fontFamily: "Outfit, sans-serif", fontWeight: 800, fontSize: 24, color: "#38bdf8" }}>{result.totalWaterNeededMM}mm</p>
-                  <p style={{ fontSize: 11, color: "#6b7280" }}>Total Water / Week</p>
-                </div>
-                <div style={{ textAlign: "center", padding: 12, background: "rgba(16,185,129,0.08)", borderRadius: 12 }}>
-                  <p style={{ fontFamily: "Outfit, sans-serif", fontWeight: 800, fontSize: 24, color: "#10b981" }}>
-                    {result.weeklySchedule.filter((d) => d.shouldIrrigate).length}
-                  </p>
-                  <p style={{ fontSize: 11, color: "#6b7280" }}>Irrigation Days</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Weekly Schedule */}
-            <div className="card" style={{ padding: 20 }}>
-              <SectionTitle icon="📅" title="Weekly Irrigation Schedule" gradient="gradient-irrigation" />
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                {result.weeklySchedule.map((day) => (
-                  <div key={day.day} style={{
-                    display: "flex", alignItems: "center", gap: 12, padding: "10px 14px",
-                    background: day.shouldIrrigate ? "rgba(14,165,233,0.08)" : "rgba(107,114,128,0.05)",
-                    borderRadius: 10, border: `1px solid ${day.shouldIrrigate ? "rgba(14,165,233,0.2)" : "rgba(107,114,128,0.1)"}`
-                  }}>
-                    <div style={{
-                      width: 36, height: 36, borderRadius: "50%",
-                      background: day.shouldIrrigate ? "rgba(14,165,233,0.2)" : "rgba(107,114,128,0.1)",
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                      fontSize: 18, flexShrink: 0
-                    }}>
-                      {day.shouldIrrigate ? "💧" : "⏸️"}
-                    </div>
-                    <div style={{ flex: 1 }}>
-                      <p style={{ fontSize: 14, fontWeight: 600, color: "#f0fdf4" }}>{day.day}</p>
-                      <p style={{ fontSize: 11, color: "#6b7280" }}>{day.reason}</p>
-                    </div>
-                    {day.shouldIrrigate && (
-                      <div style={{ textAlign: "right" }}>
-                        <p style={{ fontSize: 14, fontWeight: 700, color: "#38bdf8" }}>{day.amountMM}mm</p>
-                        <p style={{ fontSize: 10, color: "#6b7280" }}>{day.timeOfDay}</p>
-                      </div>
-                    )}
+          <div className="fade-in-up flex flex-col gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+              {/* Left Column */}
+              <div className="flex flex-col gap-4">
+                {/* Alerts */}
+                {(result.droughtWarning || result.overwateringAlert) && (
+                  <div className={result.droughtWarning ? "alert-danger" : "alert-warning"}>
+                    {result.droughtWarning ? "🔥 Drought Warning: Increase irrigation frequency" : "💦 Overwatering Alert: Reduce irrigation"}
                   </div>
+                )}
+                {result.alerts.map((a: string, i: number) => (
+                  <div key={i} className="alert-info" style={{ fontSize: 13 }}>{a}</div>
                 ))}
+
+                {/* Summary */}
+                <div className="card" style={{ padding: 20 }}>
+                  <p className="section-label" style={{ marginBottom: 12, color: "#38bdf8" }}>WEEKLY PLAN SUMMARY</p>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                    <div style={{ textAlign: "center", padding: 12, background: "rgba(14,165,233,0.08)", borderRadius: 12 }}>
+                      <p style={{ fontFamily: "Outfit, sans-serif", fontWeight: 800, fontSize: 24, color: "#38bdf8" }}>{result.totalWaterNeededMM}mm</p>
+                      <p style={{ fontSize: 11, color: "#6b7280" }}>Total Water / Week</p>
+                    </div>
+                    <div style={{ textAlign: "center", padding: 12, background: "rgba(16,185,129,0.08)", borderRadius: 12 }}>
+                      <p style={{ fontFamily: "Outfit, sans-serif", fontWeight: 800, fontSize: 24, color: "#10b981" }}>
+                        {result.weeklySchedule.filter((d: any) => d.shouldIrrigate).length}
+                      </p>
+                      <p style={{ fontSize: 11, color: "#6b7280" }}>Irrigation Days</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Weekly Schedule */}
+                <div className="card" style={{ padding: 20 }}>
+                  <SectionTitle icon="📅" title="Weekly Irrigation Schedule" gradient="gradient-irrigation" />
+                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                    {result.weeklySchedule.map((day: any) => (
+                      <div key={day.day} style={{
+                        display: "flex", alignItems: "center", gap: 12, padding: "10px 14px",
+                        background: day.shouldIrrigate ? "rgba(14,165,233,0.08)" : "rgba(107,114,128,0.05)",
+                        borderRadius: 10, border: `1px solid ${day.shouldIrrigate ? "rgba(14,165,233,0.2)" : "rgba(107,114,128,0.1)"}`
+                      }}>
+                        <div style={{
+                          width: 36, height: 36, borderRadius: "50%",
+                          background: day.shouldIrrigate ? "rgba(14,165,233,0.2)" : "rgba(107,114,128,0.1)",
+                          display: "flex", alignItems: "center", justifyContent: "center",
+                          fontSize: 18, flexShrink: 0
+                        }}>
+                          {day.shouldIrrigate ? "💧" : "⏸️"}
+                        </div>
+                        <div style={{ flex: 1 }}>
+                          <p style={{ fontSize: 14, fontWeight: 600, color: "#f0fdf4" }}>{day.day}</p>
+                          <p style={{ fontSize: 11, color: "#6b7280" }}>{day.reason}</p>
+                        </div>
+                        {day.shouldIrrigate && (
+                          <div style={{ textAlign: "right" }}>
+                            <p style={{ fontSize: 14, fontWeight: 700, color: "#38bdf8" }}>{day.amountMM}mm</p>
+                            <p style={{ fontSize: 10, color: "#6b7280" }}>{day.timeOfDay}</p>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column */}
+              <div className="flex flex-col gap-4">
+                {/* Water saving tips */}
+                <div className="card" style={{ padding: 20 }}>
+                  <SectionTitle icon="💡" title="Water Saving Tips" gradient="gradient-irrigation" />
+                  <TagList items={result.waterSavingTips} color="#38bdf8" icon="💧" />
+                </div>
+
+                <AIRecommendationBox recommendation={result.recommendation} />
               </div>
             </div>
 
-            {/* Water saving tips */}
-            <div className="card" style={{ padding: 20 }}>
-              <SectionTitle icon="💡" title="Water Saving Tips" gradient="gradient-irrigation" />
-              <TagList items={result.waterSavingTips} color="#38bdf8" icon="💧" />
-            </div>
-
-            <AIRecommendationBox recommendation={result.recommendation} />
-
-            <div style={{ display: "flex", gap: 10 }}>
+            <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
               <button className="btn-secondary" onClick={() => setResult(null)} style={{ flex: 1 }}>← Recalculate</button>
               <button className="btn-primary" style={{ flex: 1, background: "linear-gradient(135deg, #0ea5e9, #0284c7)" }}
                 onClick={() => toast.success("Plan saved!")}>💾 Save Plan</button>

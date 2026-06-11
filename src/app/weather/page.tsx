@@ -361,116 +361,128 @@ export default function WeatherPage() {
         )}
 
         {current && daily && !loading && (
-          <div className="fade-in-up" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-
-            {/* Current Weather Hero */}
-            <div style={{
-              background: "linear-gradient(135deg, rgba(139,92,246,0.2) 0%, rgba(14,165,233,0.15) 100%)",
-              border: "1px solid rgba(139,92,246,0.3)", borderRadius: 20, padding: 24,
-              textAlign: "center", position: "relative", overflow: "hidden"
-            }}>
-              <div style={{ position: "absolute", top: -40, right: -40, width: 150, height: 150, borderRadius: "50%", background: "radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%)" }} />
-              <p style={{ fontSize: 12, color: "#9ca3af", marginBottom: 4 }}>📍 {location}</p>
-              <p style={{ fontSize: 11, color: "#4b5563", marginBottom: 8 }}>🌐 Live data from Open-Meteo</p>
-              <div style={{ fontSize: 64 }}>{cond?.icon}</div>
-              <div style={{ fontFamily: "Outfit, sans-serif", fontWeight: 900, fontSize: 56, color: "#f0fdf4", lineHeight: 1.1 }}>
-                {Math.round(current.temperature_2m)}°C
-              </div>
-              <p style={{ fontSize: 16, color: "#a78bfa", marginTop: 4 }}>{cond?.label}</p>
-              <p style={{ fontSize: 13, color: "#6b7280" }}>Feels like {Math.round(current.apparent_temperature)}°C</p>
-
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginTop: 20 }}>
-                {[
-                  { icon: "💧", label: "Humidity",    value: `${current.relative_humidity_2m}%` },
-                  { icon: "💨", label: "Wind",         value: `${current.wind_speed_10m.toFixed(0)} km/h` },
-                  { icon: "🌧️", label: "Rain Today",  value: `${current.precipitation.toFixed(1)} mm` },
-                ].map((item) => (
-                  <div key={item.label} style={{ background: "rgba(255,255,255,0.05)", borderRadius: 12, padding: "10px 6px" }}>
-                    <div style={{ fontSize: 20 }}>{item.icon}</div>
-                    <p style={{ fontSize: 11, color: "#6b7280", marginTop: 2 }}>{item.label}</p>
-                    <p style={{ fontSize: 14, fontWeight: 700, color: "#f0fdf4" }}>{item.value}</p>
+          <div className="fade-in-up flex flex-col gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+              {/* Left Column */}
+              <div className="flex flex-col gap-4">
+                {/* Current Weather Card */}
+                <div className="card hero-pattern" style={{
+                  padding: 24,
+                  background: "linear-gradient(135deg, rgba(139,92,246,0.1) 0%, rgba(10,15,20,0) 100%)",
+                  textAlign: "center", position: "relative", overflow: "hidden"
+                }}>
+                  <div style={{ position: "absolute", top: -40, right: -40, width: 150, height: 150, borderRadius: "50%", background: "radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%)" }} />
+                  <p style={{ fontSize: 12, color: "#9ca3af", marginBottom: 4 }}>📍 {location}</p>
+                  <p style={{ fontSize: 11, color: "#4b5563", marginBottom: 8 }}>🌐 Live data from Open-Meteo</p>
+                  <div style={{ fontSize: 64 }}>{cond?.icon}</div>
+                  <div style={{ fontFamily: "Outfit, sans-serif", fontWeight: 900, fontSize: 56, color: "#f0fdf4", lineHeight: 1.1 }}>
+                    {Math.round(current.temperature_2m)}°C
                   </div>
-                ))}
-              </div>
-            </div>
+                  <p style={{ fontSize: 16, color: "#a78bfa", marginTop: 4 }}>{cond?.label}</p>
+                  <p style={{ fontSize: 13, color: "#6b7280" }}>Feels like {Math.round(current.apparent_temperature)}°C</p>
 
-            {/* 7-Day Forecast */}
-            <div className="card" style={{ padding: 20 }}>
-              <p className="section-label" style={{ marginBottom: 14, color: "#a78bfa" }}>📅 7-DAY FORECAST</p>
-              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                {daily.time.map((date: string, i: number) => {
-                  const dc = wmoToCondition(daily.weather_code[i]);
-                  const rain = daily.precipitation_sum[i] ?? 0;
-                  const humidity = daily.relative_humidity_2m_max?.[i] ?? 0;
-                  return (
-                    <div key={date} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: "1px solid rgba(16,185,129,0.05)" }}>
-                      <div style={{ width: 36 }}>
-                        <p style={{ fontSize: 12, fontWeight: 600, color: "#f0fdf4" }}>{dayName(date)}</p>
-                        <p style={{ fontSize: 10, color: "#4b5563" }}>{dateLabel(date)}</p>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginTop: 20 }}>
+                    {[
+                      { icon: "💧", label: "Humidity",    value: `${current.relative_humidity_2m}%` },
+                      { icon: "💨", label: "Wind",         value: `${current.wind_speed_10m.toFixed(0)} km/h` },
+                      { icon: "🌧️", label: "Rain Today",  value: `${current.precipitation.toFixed(1)} mm` },
+                    ].map((item) => (
+                      <div key={item.label} style={{ background: "rgba(255,255,255,0.05)", borderRadius: 12, padding: "10px 6px" }}>
+                        <div style={{ fontSize: 20 }}>{item.icon}</div>
+                        <p style={{ fontSize: 11, color: "#6b7280", marginTop: 2 }}>{item.label}</p>
+                        <p style={{ fontSize: 14, fontWeight: 700, color: "#f0fdf4" }}>{item.value}</p>
                       </div>
-                      <span style={{ fontSize: 22, width: 28 }}>{dc.icon}</span>
-                      <div style={{ flex: 1 }}>
-                        <p style={{ fontSize: 12, color: "#9ca3af" }}>{dc.label}</p>
-                        {rain > 0 && <p style={{ fontSize: 11, color: "#38bdf8" }}>🌧 {rain.toFixed(1)}mm</p>}
-                      </div>
-                      <span style={{ fontSize: 13, color: "#fb7185", minWidth: 28, textAlign: "right" }}>
-                        {Math.round(daily.temperature_2m_max[i])}°
-                      </span>
-                      <span style={{ fontSize: 13, color: "#6b7280", minWidth: 28, textAlign: "right" }}>
-                        {Math.round(daily.temperature_2m_min[i])}°
-                      </span>
-                      <span style={{ fontSize: 11, color: "#38bdf8", minWidth: 30, textAlign: "right" }}>
-                        {humidity}%
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Smart Farming Alerts */}
-            <div className="card" style={{ padding: 20 }}>
-              <p className="section-label" style={{ marginBottom: 14, color: "#fbbf24" }}>🚨 SMART FARMING ALERTS</p>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                {farmingAlerts.map((alert, i) => {
-                  const cfg = alertColors[alert.type];
-                  return (
-                    <div key={i} style={{ background: cfg.bg, border: `1px solid ${cfg.text}33`, borderRadius: 12, padding: "12px 14px" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                        <span>{cfg.icon}</span>
-                        <p style={{ fontSize: 13, fontWeight: 700, color: cfg.text }}>{alert.title}</p>
-                        <span className={getRiskBadgeClass(alert.severity)} style={{ marginLeft: "auto", fontSize: 10 }}>
-                          {alert.severity}
-                        </span>
-                      </div>
-                      <p style={{ fontSize: 12, color: "#9ca3af", lineHeight: 1.5 }}>{alert.message}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Atmospheric Conditions */}
-            <div className="card" style={{ padding: 20 }}>
-              <p className="section-label" style={{ marginBottom: 14 }}>🌐 ATMOSPHERIC CONDITIONS</p>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                {[
-                  { label: "Pressure",       value: `${current.surface_pressure?.toFixed(0) ?? "—"} hPa` },
-                  { label: "Visibility",     value: `${((current.visibility ?? 0) / 1000).toFixed(1)} km` },
-                  { label: "Rain Today",     value: `${current.precipitation.toFixed(1)} mm` },
-                  { label: "Last Updated",   value: new Date(current.time).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) },
-                ].map((m) => (
-                  <div key={m.label} style={{ padding: "10px 12px", background: "rgba(16,185,129,0.05)", borderRadius: 10 }}>
-                    <p style={{ fontSize: 11, color: "#6b7280" }}>{m.label}</p>
-                    <p style={{ fontSize: 14, fontWeight: 600, color: "#f0fdf4", marginTop: 2 }}>{m.value}</p>
+                    ))}
                   </div>
-                ))}
+                </div>
+
+                {/* Atmospheric Conditions */}
+                <div className="card" style={{ padding: 20 }}>
+                  <p className="section-label" style={{ marginBottom: 14 }}>🌐 ATMOSPHERIC CONDITIONS</p>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                    {[
+                      { label: "Pressure",       value: `${current.surface_pressure?.toFixed(0) ?? "—"} hPa` },
+                      { label: "Visibility",     value: `${((current.visibility ?? 0) / 1000).toFixed(1)} km` },
+                      { label: "Rain Today",     value: `${current.precipitation.toFixed(1)} mm` },
+                      { label: "Last Updated",   value: new Date(current.time).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) },
+                    ].map((m) => (
+                      <div key={m.label} style={{ padding: "10px 12px", background: "rgba(16,185,129,0.05)", borderRadius: 10 }}>
+                        <p style={{ fontSize: 11, color: "#6b7280" }}>{m.label}</p>
+                        <p style={{ fontSize: 14, fontWeight: 600, color: "#f0fdf4", marginTop: 2 }}>{m.value}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <p style={{ fontSize: 11, color: "#374151", textAlign: "center", marginTop: 12 }}>
+                    Powered by <strong style={{ color: "#4b5563" }}>Open-Meteo</strong> · Free & accurate weather API
+                  </p>
+                </div>
               </div>
-              <p style={{ fontSize: 11, color: "#374151", textAlign: "center", marginTop: 12 }}>
-                Powered by <strong style={{ color: "#4b5563" }}>Open-Meteo</strong> · Free & accurate weather API
-              </p>
+
+              {/* Right Column */}
+              <div className="flex flex-col gap-4">
+                {/* 7-Day Forecast */}
+                <div className="card" style={{ padding: 20 }}>
+                  <p className="section-label" style={{ marginBottom: 14, color: "#a78bfa" }}>📅 7-DAY FORECAST</p>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                    {daily.time.map((date: string, i: number) => {
+                      const dc = wmoToCondition(daily.weather_code[i]);
+                      const rain = daily.precipitation_sum[i] ?? 0;
+                      const humidity = daily.relative_humidity_2m_max?.[i] ?? 0;
+                      return (
+                        <div key={date} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: "1px solid rgba(16,185,129,0.05)" }}>
+                          <div style={{ width: 36 }}>
+                            <p style={{ fontSize: 12, fontWeight: 600, color: "#f0fdf4" }}>{dayName(date)}</p>
+                            <p style={{ fontSize: 10, color: "#4b5563" }}>{dateLabel(date)}</p>
+                          </div>
+                          <span style={{ fontSize: 22, width: 28 }}>{dc.icon}</span>
+                          <div style={{ flex: 1 }}>
+                            <p style={{ fontSize: 12, color: "#9ca3af" }}>{dc.label}</p>
+                            {rain > 0 && <p style={{ fontSize: 11, color: "#38bdf8" }}>🌧 {rain.toFixed(1)}mm</p>}
+                          </div>
+                          <span style={{ fontSize: 13, color: "#fb7185", minWidth: 28, textAlign: "right" }}>
+                            {Math.round(daily.temperature_2m_max[i])}°
+                          </span>
+                          <span style={{ fontSize: 13, color: "#6b7280", minWidth: 28, textAlign: "right" }}>
+                            {Math.round(daily.temperature_2m_min[i])}°
+                          </span>
+                          <span style={{ fontSize: 11, color: "#38bdf8", minWidth: 30, textAlign: "right" }}>
+                            {humidity}%
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Smart Farming Alerts */}
+                <div className="card" style={{ padding: 20 }}>
+                  <p className="section-label" style={{ marginBottom: 14, color: "#fbbf24" }}>🚨 SMART FARMING ALERTS</p>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                    {farmingAlerts.map((alert, i) => {
+                      const cfg = alertColors[alert.type];
+                      return (
+                        <div key={i} style={{ background: cfg.bg, border: `1px solid ${cfg.text}33`, borderRadius: 12, padding: "12px 14px" }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                            <span>{cfg.icon}</span>
+                            <p style={{ fontSize: 13, fontWeight: 700, color: cfg.text }}>{alert.title}</p>
+                            <span className={getRiskBadgeClass(alert.severity)} style={{ marginLeft: "auto", fontSize: 10 }}>
+                              {alert.severity}
+                            </span>
+                          </div>
+                          <p style={{ fontSize: 12, color: "#9ca3af", lineHeight: 1.5 }}>{alert.message}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
             </div>
 
+            <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
+              <button className="btn-secondary" style={{ flex: 1, padding: "14px", fontSize: 14 }} onClick={() => { setCurrentW(null); setDailyW(null); }}>
+                ← Change Location
+              </button>
+            </div>
           </div>
         )}
       </div>

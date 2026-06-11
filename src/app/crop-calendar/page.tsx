@@ -179,30 +179,32 @@ export default function CropCalendarPage() {
       <div style={{ padding: "16px" }}>
         {!result ? (
           <div className="fade-in-up">
-            <div className="card" style={{ padding: 16, marginBottom: 16 }}>
-              <SectionTitle icon="🌱" title="Select Crop" gradient="gradient-crop" />
-              <div style={{ marginBottom: 16 }}>
-                <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 6 }}>Crop Type</label>
-                <select className="input-field" value={form.cropName} onChange={(e) => set("cropName", e.target.value)}>
-                  {COMMON_CROPS.map(c => <option key={c} value={c}>{c}</option>)}
-                </select>
-              </div>
-
-              {form.cropName === "Other (Custom)" && (
-                <div className="fade-in-up" style={{ marginBottom: 16 }}>
-                  <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 6 }}>Custom Crop Name</label>
-                  <input className="input-field" placeholder="e.g. Dragon Fruit" value={form.customCrop} onChange={(e) => set("customCrop", e.target.value)} />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start mb-4">
+              <div className="card" style={{ padding: 16 }}>
+                <SectionTitle icon="🌱" title="Select Crop" gradient="gradient-crop" />
+                <div style={{ marginBottom: 16 }}>
+                  <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 6 }}>Crop Type</label>
+                  <select className="input-field" value={form.cropName} onChange={(e) => set("cropName", e.target.value)}>
+                    {COMMON_CROPS.map(c => <option key={c} value={c}>{c}</option>)}
+                  </select>
                 </div>
-              )}
-            </div>
 
-            <div className="card" style={{ padding: 16, marginBottom: 20 }}>
-              <SectionTitle icon="📍" title="Select Location" gradient="gradient-weather" />
-              <div style={{ width: "100%", height: 200, borderRadius: 12, overflow: "hidden", marginBottom: 12, border: "1px solid rgba(255,255,255,0.05)", position: "relative", zIndex: 1 }}>
-                <div id="calendar-map" style={{ width: "100%", height: "100%" }} />
+                {form.cropName === "Other (Custom)" && (
+                  <div className="fade-in-up" style={{ marginBottom: 16 }}>
+                    <label style={{ fontSize: 12, color: "#9ca3af", display: "block", marginBottom: 6 }}>Custom Crop Name</label>
+                    <input className="input-field" placeholder="e.g. Dragon Fruit" value={form.customCrop} onChange={(e) => set("customCrop", e.target.value)} />
+                  </div>
+                )}
               </div>
-              <input className="input-field" value={form.location} onChange={(e) => set("location", e.target.value)} placeholder="Locating..." />
-              <p style={{ fontSize: 11, color: "#6b7280", marginTop: 8 }}>💡 The AI uses location to analyze local climate for precise sowing dates.</p>
+
+              <div className="card" style={{ padding: 16 }}>
+                <SectionTitle icon="📍" title="Select Location" gradient="gradient-weather" />
+                <div style={{ width: "100%", height: 200, borderRadius: 12, overflow: "hidden", marginBottom: 12, border: "1px solid rgba(255,255,255,0.05)", position: "relative", zIndex: 1 }}>
+                  <div id="calendar-map" style={{ width: "100%", height: "100%" }} />
+                </div>
+                <input className="input-field" value={form.location} onChange={(e) => set("location", e.target.value)} placeholder="Locating..." />
+                <p style={{ fontSize: 11, color: "#6b7280", marginTop: 8 }}>💡 The AI uses location to analyze local climate for precise sowing dates.</p>
+              </div>
             </div>
 
             <button className="btn-primary" style={{ width: "100%", padding: "14px", fontSize: 16, fontWeight: 700 }} onClick={handleGenerate} disabled={loading}>
@@ -234,61 +236,69 @@ export default function CropCalendarPage() {
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 16 }}>
-              <div className="card" style={{ padding: 12, background: "linear-gradient(135deg, rgba(16,185,129,0.1), transparent)", border: "1px solid rgba(16,185,129,0.2)" }}>
-                <p style={{ fontSize: 11, color: "#9ca3af", marginBottom: 4 }}>Optimal Sowing</p>
-                <p style={{ fontSize: 14, fontWeight: 700, color: "#f0fdf4" }}>{result.optimalSowing}</p>
-              </div>
-              <div className="card" style={{ padding: 12, background: "linear-gradient(135deg, rgba(245,158,11,0.1), transparent)", border: "1px solid rgba(245,158,11,0.2)" }}>
-                <p style={{ fontSize: 11, color: "#9ca3af", marginBottom: 4 }}>Optimal Harvesting</p>
-                <p style={{ fontSize: 14, fontWeight: 700, color: "#f0fdf4" }}>{result.optimalHarvesting}</p>
-              </div>
-            </div>
-
-            <div className="card" style={{ padding: 16, marginBottom: 16 }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, textAlign: "center" }}>
-                <div>
-                  <p style={{ fontSize: 18, marginBottom: 4 }}>⏱️</p>
-                  <p style={{ fontSize: 10, color: "#9ca3af" }}>Duration</p>
-                  <p style={{ fontSize: 12, fontWeight: 600, color: "#e2e8f0" }}>{result.durationDays} Days</p>
-                </div>
-                <div>
-                  <p style={{ fontSize: 18, marginBottom: 4 }}>🪱</p>
-                  <p style={{ fontSize: 10, color: "#9ca3af" }}>Ideal Soil</p>
-                  <p style={{ fontSize: 12, fontWeight: 600, color: "#e2e8f0" }}>{result.idealSoil}</p>
-                </div>
-                <div>
-                  <p style={{ fontSize: 18, marginBottom: 4 }}>💧</p>
-                  <p style={{ fontSize: 10, color: "#9ca3af" }}>Water Needs</p>
-                  <p style={{ fontSize: 12, fontWeight: 600, color: "#e2e8f0" }}>{result.waterRequirements}</p>
-                </div>
-              </div>
-            </div>
-
-            <SectionTitle icon="📅" title="Growing Schedule" gradient="gradient-soil" />
-            <div className="card" style={{ padding: 16, marginBottom: 16 }}>
-              <div style={{ position: "relative", borderLeft: "2px solid rgba(16,185,129,0.3)", marginLeft: 8, paddingLeft: 16, display: "flex", flexDirection: "column", gap: 20 }}>
-                {result.schedule.map((phase: any, i: number) => (
-                  <div key={i} style={{ position: "relative" }}>
-                    <div style={{ position: "absolute", left: -25, top: 0, width: 16, height: 16, borderRadius: "50%", background: "#10b981", border: "3px solid #111827" }} />
-                    <p style={{ fontSize: 12, color: "#10b981", fontWeight: 700, marginBottom: 2 }}>{phase.duration}</p>
-                    <p style={{ fontSize: 14, fontWeight: 600, color: "#f0fdf4", marginBottom: 4 }}>{phase.phase}</p>
-                    <p style={{ fontSize: 12, color: "#9ca3af", lineHeight: 1.5 }}>{phase.details}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+              <div className="flex flex-col gap-4">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="card" style={{ padding: 12, background: "linear-gradient(135deg, rgba(16,185,129,0.1), transparent)", border: "1px solid rgba(16,185,129,0.2)" }}>
+                    <p style={{ fontSize: 11, color: "#9ca3af", marginBottom: 4 }}>Optimal Sowing</p>
+                    <p style={{ fontSize: 14, fontWeight: 700, color: "#f0fdf4" }}>{result.optimalSowing}</p>
                   </div>
-                ))}
+                  <div className="card" style={{ padding: 12, background: "linear-gradient(135deg, rgba(245,158,11,0.1), transparent)", border: "1px solid rgba(245,158,11,0.2)" }}>
+                    <p style={{ fontSize: 11, color: "#9ca3af", marginBottom: 4 }}>Optimal Harvesting</p>
+                    <p style={{ fontSize: 14, fontWeight: 700, color: "#f0fdf4" }}>{result.optimalHarvesting}</p>
+                  </div>
+                </div>
+
+                <div className="card" style={{ padding: 16 }}>
+                  <div className="grid grid-cols-3 gap-2 text-center">
+                    <div>
+                      <p style={{ fontSize: 18, marginBottom: 4 }}>⏱️</p>
+                      <p style={{ fontSize: 10, color: "#9ca3af" }}>Duration</p>
+                      <p style={{ fontSize: 12, fontWeight: 600, color: "#e2e8f0" }}>{result.durationDays} Days</p>
+                    </div>
+                    <div>
+                      <p style={{ fontSize: 18, marginBottom: 4 }}>🪱</p>
+                      <p style={{ fontSize: 10, color: "#9ca3af" }}>Ideal Soil</p>
+                      <p style={{ fontSize: 12, fontWeight: 600, color: "#e2e8f0" }}>{result.idealSoil}</p>
+                    </div>
+                    <div>
+                      <p style={{ fontSize: 18, marginBottom: 4 }}>💧</p>
+                      <p style={{ fontSize: 10, color: "#9ca3af" }}>Water Needs</p>
+                      <p style={{ fontSize: 12, fontWeight: 600, color: "#e2e8f0" }}>{result.waterRequirements}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <SectionTitle icon="💡" title="Pro Tips" gradient="gradient-weather" />
+                  <div className="card" style={{ padding: 16 }}>
+                    <ul style={{ paddingLeft: 16, margin: 0, color: "#cbd5e1", fontSize: 13, lineHeight: 1.6 }}>
+                      {result.proTips.map((tip: string, i: number) => (
+                        <li key={i} style={{ marginBottom: 8 }}>{tip}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <SectionTitle icon="📅" title="Growing Schedule" gradient="gradient-soil" />
+                <div className="card" style={{ padding: 16, marginBottom: 16 }}>
+                  <div style={{ position: "relative", borderLeft: "2px solid rgba(16,185,129,0.3)", marginLeft: 8, paddingLeft: 16, display: "flex", flexDirection: "column", gap: 20 }}>
+                    {result.schedule.map((phase: any, i: number) => (
+                      <div key={i} style={{ position: "relative" }}>
+                        <div style={{ position: "absolute", left: -25, top: 0, width: 16, height: 16, borderRadius: "50%", background: "#10b981", border: "3px solid #111827" }} />
+                        <p style={{ fontSize: 12, color: "#10b981", fontWeight: 700, marginBottom: 2 }}>{phase.duration}</p>
+                        <p style={{ fontSize: 14, fontWeight: 600, color: "#f0fdf4", marginBottom: 4 }}>{phase.phase}</p>
+                        <p style={{ fontSize: 12, color: "#9ca3af", lineHeight: 1.5 }}>{phase.details}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
-            <SectionTitle icon="💡" title="Pro Tips" gradient="gradient-weather" />
-            <div className="card" style={{ padding: 16, marginBottom: 20 }}>
-              <ul style={{ paddingLeft: 16, margin: 0, color: "#cbd5e1", fontSize: 13, lineHeight: 1.6 }}>
-                {result.proTips.map((tip: string, i: number) => (
-                  <li key={i} style={{ marginBottom: 8 }}>{tip}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div style={{ display: "flex", gap: 10 }}>
+            <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
               <button className="btn-secondary" style={{ flex: 1, padding: "14px", fontSize: 14 }} onClick={() => setResult(null)}>
                 New Calendar
               </button>

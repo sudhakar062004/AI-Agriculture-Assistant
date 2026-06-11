@@ -146,7 +146,7 @@ export default function ReportsPage() {
         ) : (
           <>
             {/* Stats Summary */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginBottom: 16 }}>
+            <div className="grid grid-cols-3 gap-3 mb-4">
               {[
                 { label: "Total Analyses", value: reports.length, color: "#10b981" },
                 { label: "High Risk", value: highRiskCount, color: "#fb7185" },
@@ -181,7 +181,7 @@ export default function ReportsPage() {
             </div>
 
             {/* Reports List */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {filtered.map((report) => {
                 const meta = TYPE_META[report.type] || { icon: "📋", label: report.type, color: "#6b7280" };
                 const title = getTitleFromResult(report.type, report.result, report.title);

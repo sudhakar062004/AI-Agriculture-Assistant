@@ -153,13 +153,7 @@ interface AppLayoutProps {
 
 export function AppLayout({ children, showNav = true }: AppLayoutProps) {
   return (
-    <div style={{
-      minHeight: "100vh",
-      background: "var(--bg-primary)",
-      maxWidth: 480,
-      margin: "0 auto",
-      position: "relative",
-    }}>
+    <div className="w-full min-h-screen bg-[var(--bg-primary)] relative mx-auto md:max-w-6xl md:px-6">
       <main style={{ paddingBottom: showNav ? 80 : 0 }}>
         {children}
       </main>

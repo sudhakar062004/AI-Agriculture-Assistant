@@ -22,10 +22,10 @@ export default function ScanPage() {
       <PageHeader title="Scan & Detect" subtitle="Upload images for instant AI analysis" icon="📷" gradient="gradient-crop" />
       <div style={{ padding: "16px" }}>
         <p className="section-label" style={{ marginBottom: 12 }}>IMAGE-BASED DETECTION</p>
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {SCAN_MODULES.map((mod) => (
             <Link key={mod.href} href={mod.href} style={{ textDecoration: "none" }}>
-              <div className="card" style={{ padding: 18, display: "flex", alignItems: "center", gap: 14, cursor: "pointer" }}>
+              <div className="card" style={{ padding: 18, display: "flex", alignItems: "center", gap: 14, cursor: "pointer", height: "100%" }}>
                 <div className={`${mod.gradient}`} style={{ width: 56, height: 56, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, flexShrink: 0 }}>
                   {mod.icon}
                 </div>
@@ -43,7 +43,7 @@ export default function ScanPage() {
         </div>
 
         <p className="section-label" style={{ marginBottom: 12, marginTop: 24 }}>QUICK ACCESS</p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10 }}>
+        <div className="grid grid-cols-4 gap-3">
           {QUICK_ACCESS.map((item) => (
             <Link key={item.href} href={item.href} style={{ textDecoration: "none" }}>
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>

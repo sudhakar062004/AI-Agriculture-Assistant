@@ -312,7 +312,7 @@ export default function HomePage() {
       </div>
 
       {/* Stats */}
-      <div style={{ padding: "0 24px 32px", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, maxWidth: 480, margin: "0 auto" }}>
+      <div className="grid grid-cols-3 gap-3 max-w-lg md:max-w-4xl mx-auto px-6 pb-8">
         {[
           { num: "7+", label: "AI Modules" },
           { num: "95%", label: "Accuracy" },
@@ -326,9 +326,9 @@ export default function HomePage() {
       </div>
 
       {/* Feature modules grid */}
-      <div style={{ padding: "0 24px 40px", maxWidth: 480, margin: "0 auto" }}>
+      <div className="max-w-lg md:max-w-4xl mx-auto px-6 pb-10">
         <p className="section-label" style={{ marginBottom: 16 }}>Core AI Modules</p>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }} className="stagger">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 stagger">
           {[
             { icon: "🌿", name: "AI Crop Doctor", desc: "Disease detection from images", gradient: "gradient-crop" },
             { icon: "🦟", name: "Pest Detector", desc: "Identify & manage pests", gradient: "gradient-pest" },
@@ -351,7 +351,7 @@ export default function HomePage() {
       </div>
 
       {/* Target users */}
-      <div style={{ padding: "0 24px 40px", maxWidth: 480, margin: "0 auto" }}>
+      <div className="max-w-lg md:max-w-4xl mx-auto px-6 pb-10">
         <p className="section-label" style={{ marginBottom: 16 }}>Built For</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           {["👨‍🌾 Farmers", "🎓 Agri Students", "🏘️ Rural Communities", "👷 Agri Officers", "🔬 Researchers", "♻️ NGOs", "🏛️ Govt Workers", "🌱 Sustainability Orgs"].map((u) => (
